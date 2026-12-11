@@ -1,0 +1,9 @@
+# Personal note data written by the app at runtime
+NotesApp/notes/
+NotesApp/index.json
+
+# Python / build output
+__pycache__/
+*.pyc
+build/
+dist/
