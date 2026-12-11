@@ -74,6 +74,7 @@ TITLE_WEIGHT = 10        # one title hit outranks this many body hits
 TITLE_WORD_BONUS = 5     # query word is a whole word / word start in the title
 BODY_HIT_CAP = 5         # extra body occurrences stop counting after this
 SNIPPET_LEN = 120
+SNIPPET_LEAD = 12       # characters of context shown before the first match
 
 
 def tokenize(q):
@@ -164,7 +165,7 @@ class SearchIndex:
         positions = [body_lc.find(t) for t in terms if t in body_lc]
         if not positions:
             return body[:SNIPPET_LEN]
-        start = max(0, min(positions) - 30)
+        start = max(0, min(positions) - SNIPPET_LEAD)
         if start:
             # don't cut a word in half
             space = body.find(' ', start)
