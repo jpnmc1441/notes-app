@@ -164,6 +164,14 @@
     }
     .note-item.selected .note-item-preview { color: var(--note-sel-sub); }
 
+    .note-item mark {
+      background: #F5D76E;
+      color: inherit;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+    .note-item.selected mark { background: rgba(245, 215, 110, 0.55); }
+
     .note-del-btn {
       position: absolute;
       right: 8px;
@@ -584,6 +592,24 @@
     return d.innerHTML;
   }
 
+  // Escape text, then wrap every case-insensitive match of any term in <mark>.
+  function highlight(str, terms) {
+    const text = str || '';
+    if (!terms || !terms.length) return escHtml(text);
+    const pattern = terms
+      .slice().sort((a, b) => b.length - a.length)          // longest first
+      .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('|');
+    const re = new RegExp(pattern, 'gi');
+    let out = '', last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (!m[0].length) { re.lastIndex++; continue; }
+      out += escHtml(text.slice(last, m.index)) + '<mark>' + escHtml(m[0]) + '</mark>';
+      last = m.index + m[0].length;
+    }
+    return out + escHtml(text.slice(last));
+  }
+
   function fmtDate(iso) {
     if (!iso) return '';
     const d   = new Date(iso);
@@ -612,16 +638,18 @@
   function renderList(arr) {
     noteCount.textContent = `${arr.length} note${arr.length !== 1 ? 's' : ''}`;
     if (!arr.length) {
-      noteList.innerHTML = '<div id="no-notes">No notes yet.<br>Click + to create one.</div>';
+      noteList.innerHTML = searchInput.value.trim()
+        ? '<div id="no-notes">No matching notes.</div>'
+        : '<div id="no-notes">No notes yet.<br>Click + to create one.</div>';
       return;
     }
     noteList.innerHTML = arr.map(n => `
       <div class="note-item${n.id === currentNoteId ? ' selected' : ''}"
            data-id="${n.id}"
            onclick="selectNote('${n.id}')">
-        <div class="note-item-title">${escHtml(n.title || 'Untitled')}</div>
+        <div class="note-item-title">${highlight(n.title || 'Untitled', n.terms)}</div>
         <div class="note-item-date">${fmtDate(n.updated_at)}</div>
-        <div class="note-item-preview">${escHtml(n.preview || '')}</div>
+        <div class="note-item-preview">${highlight(n.preview || '', n.terms)}</div>
         <button class="note-del-btn"
                 onclick="deleteNote(event,'${n.id}')"
                 title="Delete note">×</button>
