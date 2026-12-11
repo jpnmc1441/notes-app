@@ -8,20 +8,29 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --sidebar-bg:      #EEE8F4;
-      --sidebar-hdr:     #E6DDF0;
-      --note-hover:      #E2D8EE;
-      --note-selected:   #D4C5E8;
-      --note-sel-text:   #2A1A4A;
-      --note-sel-sub:    #6B5B85;
-      --editor-bg:       #FDFCFF;
-      --toolbar-bg:      #F5F0FC;
-      --border:          #DDD4EC;
-      --border-editor:   #EDE8F5;
-      --text:            #2A2535;
-      --text-sub:        #7B6B8D;
+      /* Sidebar (deep Slack-style purple) */
+      --sidebar-bg:      #3F0E40;
+      --sidebar-hdr:     #350D36;
+      --search-bg:       #2B092C;
+      --search-focus:    #230724;
+      --note-hover:      #4F1A50;
+      --note-selected:   #6B3A8C;
+      --note-sel-text:   #FFFFFF;
+      --note-sel-sub:    #E3D4F2;
+      --side-text:       #FFFFFF;
+      --side-sub:        #CDB8DA;
+      --side-ghost:      #9C82AC;
+      --border:          #522653;
+      /* Editor (light) */
+      --editor-bg:       #F9F7FF;
+      --toolbar-bg:      #EEEAF3;
+      --border-editor:   #E3DDEB;
+      --text:            #1D1C1D;
+      --text-sub:        #6E6378;
       --text-ghost:      #B0A4C4;
-      --accent:          #9B7FBD;
+      --accent:          #611F69;
+      --accent-hover:    #4A154B;
+      --lime:            #2BAC76;
       --font:            -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
     }
 
@@ -66,7 +75,7 @@
       font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.3px;
-      color: var(--text);
+      color: var(--side-text);
     }
 
     #new-note-btn {
@@ -79,10 +88,10 @@
       border: none;
       cursor: pointer;
       border-radius: 6px;
-      color: var(--text-sub);
+      color: var(--side-sub);
       transition: background 0.15s, color 0.15s;
     }
-    #new-note-btn:hover { background: rgba(0,0,0,0.06); color: var(--text); }
+    #new-note-btn:hover { background: rgba(255,255,255,0.12); color: var(--side-text); }
 
     #search-wrap {
       position: relative;
@@ -92,7 +101,7 @@
       left: 9px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-sub);
+      color: var(--side-sub);
       pointer-events: none;
     }
     #search-input {
@@ -100,14 +109,14 @@
       padding: 7px 10px 7px 30px;
       border-radius: 8px;
       border: none;
-      background: #E8E0F0;
+      background: var(--search-bg);
       font-size: 13.5px;
-      color: var(--text);
+      color: var(--side-text);
       outline: none;
       font-family: var(--font);
     }
-    #search-input::placeholder { color: var(--text-sub); }
-    #search-input:focus { background: #DFD5EA; }
+    #search-input::placeholder { color: var(--side-sub); }
+    #search-input:focus { background: var(--search-focus); }
 
     #note-list-header {
       padding: 8px 14px 4px;
@@ -116,14 +125,14 @@
       align-items: center;
       flex-shrink: 0;
     }
-    #note-count { font-size: 11.5px; color: var(--text-sub); }
+    #note-count { font-size: 11.5px; color: var(--side-sub); }
 
     #note-list {
       flex: 1;
       overflow-y: auto;
     }
     #note-list::-webkit-scrollbar { width: 5px; }
-    #note-list::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 3px; }
+    #note-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
 
     .note-item {
       padding: 10px 38px 10px 14px;
@@ -140,7 +149,7 @@
     .note-item-title {
       font-size: 13.5px;
       font-weight: 600;
-      color: var(--text);
+      color: var(--side-text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -150,14 +159,14 @@
 
     .note-item-date {
       font-size: 11.5px;
-      color: var(--text-sub);
+      color: var(--side-sub);
       margin-bottom: 2px;
     }
     .note-item.selected .note-item-date { color: var(--note-sel-sub); }
 
     .note-item-preview {
       font-size: 12px;
-      color: var(--text-ghost);
+      color: var(--side-ghost);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -172,7 +181,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      color: var(--text-sub);
+      color: var(--side-sub);
       width: 22px;
       height: 22px;
       display: flex;
@@ -186,12 +195,12 @@
     .note-item:hover .note-del-btn { opacity: 1; }
     .note-item.selected .note-del-btn { color: var(--note-sel-sub); opacity: 0; }
     .note-item.selected:hover .note-del-btn { opacity: 1; }
-    .note-del-btn:hover { background: rgba(0,0,0,0.08); }
+    .note-del-btn:hover { background: rgba(255,255,255,0.15); }
 
     #no-notes {
       padding: 32px 14px;
       text-align: center;
-      color: var(--text-sub);
+      color: var(--side-sub);
       font-size: 13px;
       line-height: 1.6;
     }
@@ -290,7 +299,7 @@
       color: #FFFFFF;
       font-weight: 600;
     }
-    #new-note-top-btn:hover { background: #8768A8; }
+    #new-note-top-btn:hover { background: var(--accent-hover); }
 
     .action-btn-secondary {
       background: rgba(0,0,0,0.06);
@@ -307,7 +316,8 @@
     }
     #save-indicator {
       font-size: 12px;
-      color: #9B7FBD;
+      color: var(--lime);
+      font-weight: 600;
       opacity: 0;
       transition: opacity 0.25s;
     }
@@ -349,7 +359,7 @@
     .tsep {
       width: 1px;
       height: 16px;
-      background: #D0C8E8;
+      background: #CFC6DA;
       margin: 0 3px;
       flex-shrink: 0;
     }
@@ -357,7 +367,7 @@
     /* Font size select */
     .tselect {
       padding: 3px 5px;
-      border: 1px solid #D0C8E8;
+      border: 1px solid #CFC6DA;
       border-radius: 5px;
       background: none;
       font-size: 12.5px;
@@ -396,7 +406,7 @@
     #editor-body ul, #editor-body ol { padding-left: 22px; margin: 5px 0; }
     #editor-body li { margin: 2px 0; }
     #editor-body blockquote {
-      border-left: 3px solid var(--border-editor);
+      border-left: 3px solid var(--lime);
       padding: 4px 0 4px 14px;
       color: var(--text-sub);
       margin: 6px 0;
